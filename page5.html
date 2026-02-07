@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Sử Đồ Ngọt Đông - Tây</title>
+    <style>
+        /* --- 1. CÀI ĐẶT MÀU SẮC & FONT (PALETTE OCTONAUTS) --- */
+        :root {
+            --bg-main: #E2E9C8;      /* Xanh lá nhạt toàn trang */
+            --box-bg: #FFFFFF;       /* Nền trắng cho các ô nội dung */
+            --border-dark: #5B7052;  /* Xanh rêu đậm cho viền */
+            --accent-orange: #D98E5F;/* Cam đất nhấn tiêu đề */
+            --nav-bg: #C6D1A3;       /* Xanh rêu trung bình cho header ô */
+            --text-color: #3E4A36;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-main);
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* --- 2. KHUNG CHÍNH (RESPONSIVE) --- */
+        .wrapper {
+            width: 100%;
+            max-width: 900px; /* Độ rộng tối đa trên máy tính */
+            border: 4px solid var(--border-dark);
+            background-color: var(--bg-main);
+            padding: clamp(10px, 3vw, 25px); /* Khoảng cách linh hoạt */
+            position: relative;
+        }
+
+        /* --- 3. BANNER & NAV --- */
+        .banner {
+            background-color: #B2C4A1;
+            border: 3px solid var(--border-dark);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .banner h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem); /* Tự co giãn chữ theo màn hình */
+            color: #FFF;
+            text-shadow: 4px 4px var(--border-dark);
+            text-transform: uppercase;
+        }
+
+        .nav-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 5px;
+            margin-bottom: 25px;
+        }
+
+        .nav-item {
+            background: var(--nav-bg);
+            border: 2px solid var(--border-dark);
+            padding: 8px;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* --- 4. BỐ CỤC NỘI DUNG --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Mặc định 1 cột cho điện thoại */
+            gap: 20px;
+        }
+
+        /* Trên máy tính (màn hình > 768px), chia làm 2 cột cho một số phần */
+        @media (min-width: 768px) {
+            .two-columns {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+        }
+
+        .card {
+            background: var(--box-bg);
+            border: 3px solid var(--border-dark);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            background: var(--nav-bg);
+            border-bottom: 3px solid var(--border-dark);
+            padding: 8px 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* --- 5. ĐỊNH DẠNG VĂN BẢN --- */
+        h2 { color: var(--accent-orange); margin-bottom: 10px; font-size: 1.3rem; }
+        h3 { color: var(--border-dark); margin: 15px 0 5px 0; font-size: 1.1rem; border-bottom: 1px dashed var(--border-dark); display: inline-block; }
+        p { margin-bottom: 12px; font-size: 0.95rem; text-align: justify; }
+        ul { margin-left: 18px; margin-bottom: 15px; font-size: 0.9rem; }
+        li { margin-bottom: 5px; }
+
+        .highlight-box {
+            background: #F1F4E6;
+            border-left: 5px solid var(--accent-orange);
+            padding: 15px;
+            font-style: italic;
+        }
+
+        /* --- 6. HIỆU ỨNG RƠI --- */
+        .falling-item {
+            position: fixed;
+            top: -50px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0 10px 0;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: var(--border-dark);
+        }
+        .center-text{text-align: center;}
+        /* Container để căn chỉnh nút */
+.back-home-container {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-start; /* Căn trái, có thể đổi thành center nếu muốn */
+}
+
+/* Custom nút quay về */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--nav-bg); /* Màu xanh rêu nhẹ theo ảnh mẫu */
+    color: var(--border-dark);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    border: 3px solid var(--border-dark); /* Viền dày đặc trưng */
+    border-radius: 0px; /* Bo tròn kiểu viên thuốc */
+    transition: all 0.3s ease;
+    box-shadow: 4px 4px 0px var(--border-dark); /* Đổ bóng cứng phong cách Comic */
+}
+
+.btn-back .icon {
+    margin-right: 8px;
+    font-size: 1rem;
+}
+
+/* Hiệu ứng khi di chuột vào (Hover) */
+.btn-back:hover {
+    background-color: var(--accent-orange); /* Đổi sang màu cam đất khi hover */
+    color: white;
+    transform: translate(-2px, -2px); /* Nhấc nhẹ nút lên */
+    box-shadow: 6px 6px 0px var(--border-dark);
+}
+
+/* Hiệu ứng khi click */
+.btn-back:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--border-dark);
+}
+    </style>
+</head>
+<body>
+    <div class="back-home-container">
+    <a href="index.html" class="btn-back">
+        <span class="icon">🏠</span> QUAY VỀ TRANG CHÍNH
+    </a>
+</div>
+    <div class="wrapper">
+        <header class="banner">
+            <p class="center-text";style="letter-spacing: 3px; font-weight: bold;">CHRONICLES OF</p>
+            <h1>SWEETS</h1>
+            <p class="center-text">Sự giao thoa văn hóa qua những vị ngọt</p>
+        </header>
+
+        <nav class="nav-bar">
+            <div class="nav-item">HISTORY</div>
+            <div class="nav-item">ORIENTAL</div>
+            <div class="nav-item">WESTERN</div>
+            <div class="nav-item">GLOBAL</div>
+        </nav>
+
+        <div class="content-grid">
+            
+            <section class="card">
+                <div class="card-header"><span>01. INTRODUCTION</span><span>OPEN</span></div>
+                <div class="card-body">
+                    <h2>Từ nhu cầu sinh tồn đến biểu tượng văn hóa</h2>
+                    <p>Đồ ngọt không chỉ đơn thuần là thức ăn mang vị ngọt. Trong suốt chiều dài lịch sử nhân loại, nó gắn liền với <b>y học cổ truyền, tôn giáo, nghi lễ và quyền lực xã hội.</b></p>
+                    <p class="highlight-box">Sự khác biệt về địa lý và triết học đã khiến phương Đông và phương Tây phát triển những truyền thống đồ ngọt rất khác nhau.</p>
+                </div>
+            </section>
+
+            <div class="two-columns">
+                <section class="card">
+                    <div class="card-header"><span>02. ORIENTAL</span><span>ANCIENT</span></div>
+                    <div class="card-body">
+                        <h2>Thời kỳ cổ đại</h2>
+                        <p>Mật ong là chất tạo ngọt chủ yếu. Đồ ngọt ban đầu được xem là <b>thực phẩm – dược liệu</b>.</p>
+                        <ul>
+                            <li><b>Trung Quốc:</b> Mật ong + thảo dược.</li>
+                            <li><b>Ấn Độ:</b> Đường thô (jaggery) từ mía.</li>
+                            <li><b>Đông Nam Á:</b> Đường thốt nốt, đường dừa.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-header"><span>02. ORIENTAL</span><span>MEDIEVAL</span></div>
+                    <div class="card-body">
+                        <h2>Sự phát triển của đường mía</h2>
+                        <p>Triết lý "Ăn để dưỡng", ít béo, ít sữa động vật.</p>
+                        <h3>Món tiêu biểu:</h3>
+                        <ul>
+                            <li><b>Nhật Bản:</b> Wagashi (Trà đạo).</li>
+                            <li><b>Hàn Quốc:</b> Bánh gạo Tteok.</li>
+                            <li><b>Trung Quốc:</b> Bánh trung thu, hồ lô.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <section class="card">
+                <div class="card-header"><span>02. ORIENTAL</span><span>MODERN</span></div>
+                <div class="card-body">
+                    <h2>Giao thoa Cận - Hiện đại</h2>
+                    <p>Từ thế kỷ XIX, sự xuất hiện của bơ, sữa và lò nướng tạo ra các dòng bánh lai nổi tiếng: Bánh kem kiểu Nhật, Bánh bông lan Hồng Kông, Mochi kem...</p>
+                </div>
+            </section>
+
+            <div class="two-columns">
+                <section class="card">
+                    <div class="card-header"><span>03. WESTERN</span><span>CLASSIC</span></div>
+                    <div class="card-body">
+                        <h2>Cổ đại & Trung đại</h2>
+                        <p>Người La Mã tạo ra bánh mật ong và phô mai ngọt. Đến thời Trung đại, <b>Đường là biểu tượng của quyền lực</b>, chỉ giới quý tộc mới được chạm tới.</p>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-header"><span>03. WESTERN</span><span>REVOLUTION</span></div>
+                    <div class="card-body">
+                        <h2>Cách mạng đồ ngọt</h2>
+                        <p>Thế kỷ XVIII-XIX chứng kiến sự bùng nổ nhờ Cách mạng công nghiệp và Chocolate Thụy Sĩ.</p>
+                        <p>Đặc trưng: Ngọt đậm, béo, giàu năng lượng (Hưởng thụ cá nhân).</p>
+                    </div>
+                </section>
+            </div>
+
+            <section class="card" style="border-style: dashed;">
+                <div class="card-header"><span>04. SUMMARY</span><span>FINISH</span></div>
+                <div class="card-body" style="text-align: center;">
+                    <h2>Tóm lược</h2>
+                    <p>Phương Đông coi đồ ngọt là sự <b>hài hòa tinh tế</b>, phương Tây xem đó là sự <b>sáng tạo và hưởng thụ</b>. Ngày nay, cả hai đang hòa quyện để tạo nên văn hóa đồ ngọt toàn cầu.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <footer>THREAD BY NVLH X IIIU</footer>
+    </div>
+
+    <script>
+        function createDrop() {
+            const drop = document.createElement('div');
+            drop.classList.add('falling-item');
+            
+            // Link ảnh vật thể rơi (Cậu có thể thay bằng link kẹo/hoa tùy ý)
+            drop.innerHTML = `<img src="https://lh3.googleusercontent.com/sitesv/APaQ0STWxz8jqCXu6t6TPMzSUX0H_Hl6tLLOcyDa-dvn1gTyvLOOFvLI2ScbTIilfiaFyU4ezGrwHk4DNH7FEA3NwndNqNKNGgTHbf0Ne9MMJeQ1zsOYa3--0ez1Nv9jhc8xyXjFU364R-KMslK1DqYDrGUykFbni6QiuGAieVV3rSH7a9_41afi6wCD3JQWjX7dtQVAtebeirwXI0lqnM9xv29B0wnVKE14qUspUpI=w1280" width="20">`;
+
+            drop.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 3 + 5; 
+            drop.style.animationDuration = duration + 's';
+            drop.style.opacity = Math.random() * 0.6 + 0.4;
+
+            document.body.appendChild(drop);
+            setTimeout(() => drop.remove(), duration * 1000);
+        }
+        setInterval(createDrop, 500);
+    </script>
+
+</body>
+</html>
