@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang 1</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vị ngọt phương Đông</title>
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{ margin:0; font-family:'Charm',cursive; background:#6e1414; color:#fbeec1; overflow-x:hidden;}
+
+/* HOA MAI RƠI RỤNG*/
+.petal{ position:fixed; top:-50px; color:gold; animation:fall linear infinite; opacity:.8;}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);}}
+
+/* KHUNG CHÍNH */
+.container{ max-width:1000px; margin:40px auto; padding:40px; background:rgba(90,15,15,.95);  
+    border:10px solid transparent; 
+    border-image:repeating-linear-gradient(90deg,#d4af37 0 10px,#8b0000 10px 20px) 10;
+    box-shadow:0 0 40px rgba(0,0,0,.7);}
+.caption{margin-top:10px; font-weight:bold; text-align:center; color: saddlebrown;}
+
+h1{text-align:center; font-size:60px; color:#ffd700; letter-spacing:6px; margin-bottom:50px;
+ -webkit-text-stroke: 2px #8b0000; /* viền chữ */
+  text-shadow: 4px 4px 10px rgba(0,0,0,0.6); /* bóng sau */}
+
+  .country-title{text-align:center; font-size:42px; margin:60px 0 30px; color:#ffd700; text-shadow:
+        2px 2px 0 #8b0000, 4px 4px 0 #5a0f0f, 6px 6px 10px rgba(0,0,0,0.5);}
+/* ACCORDION */
+.accordion-item{margin-bottom:25px; border:3px solid #d4af37;}
+.accordion-header
+{ cursor:pointer; padding:20px; font-size:30px; text-align:center; color:#ffd700; background:
+        repeating-linear-gradient(45deg, rgba(255,215,0,.25) 0 6px,transparent 6px 14px),#8b0000; position:relative;}
+
+.accordion-header::before,
+.accordion-header::after
+{content:"❀"; position:absolute; top:50%; transform:translateY(-50%);}
+.accordion-header::before{left:15px;}
+.accordion-header::after{right:15px;}
+
+.accordion-content
+{max-height:0; overflow:hidden; background:linear-gradient(#f5e6b8,#e7d18b); color:#5a0f0f; transition:max-height .8s ease; padding:0 30px; font-size:22px; line-height:1.9;}
+
+.accordion-item.active .accordion-content
+{ max-height:2000px; padding:40px 30px;}
+
+/* ẢNH BÁNH */
+.cake-img
+{width:100%; max-width:500px; display:block; margin:20px auto; border:6px solid #d4af37; box-shadow:0 0 15px rgba(0,0,0,.4);}
+
+.footer{text-align:center; margin-top:50px; font-size:26px; color:gold;}
+</style>
+</head>
+<body>
+
+    <button 
+  onclick="window.location.href='index.html'"
+  style="
+    font-weight: bold;
+    color: yellow;
+    background-color: #5a1213;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  "
+>
+  ⬅ Quay về trang chủ
+</button>
+
+
+     <!-- ===== CODE BÁNH NGỌT PHƯƠNG ĐÔNG  ===== -->
+
+    <script>
+for(let i=0;i<30;i++)
+    {let p=document.createElement("div");
+    p.className="petal";
+    p.innerHTML="❀";
+    p.style.left=Math.random()*100+"vw";
+    p.style.fontSize=16+Math.random()*16+"px";
+    p.style.animationDuration=6+Math.random()*6+"s";
+    document.body.appendChild(p);}
+</script>
+
+<div class="container">
+<h1>🏮Vị ngọt phương Đông🏮</h1>
+
+<!-- 🇨🇳 TRUNG QUỐC -->
+<div class="country-title">Trung Quốc</div>
+<div class="accordion-item">
+<div class="accordion-header">Bánh hoa quế</div>
+<div class="accordion-content">
+<p>Bánh hoa quế là món tráng miệng/điểm tâm truyền thống của Trung Quốc, làm từ bột nếp, mật hoa quế, đường phèn, kỷ tử, hạt dẻ có vẻ ngoài đẹp mắt, ăn mềm dẻo, thơm lừng, vị ngọt thanh mát và có tác dụng dưỡng nhan.</p>
+<img src="https://i.pinimg.com/1200x/57/67/fa/5767fa1680a56231214cd8d046b2ee59.jpg" class="cake-img">
+<div class="caption">Bánh hoa quế truyền thống làm từ bột nếp</div>
+<img src="https://cf.shopee.vn/file/23f112b41a6eafbf94d72c47ecf1bd15" class="cake-img">
+<div class="caption">Bánh hoa quế phiên bản hiện đại làm từ thạch dẻo</div>
+<h3>Cách làm:</h3>
+<p>B1: Nấu hoa quế khô trong nước sôi, chắt bỏ bã, giữ lại nước cốt sên với đường để làm mật.</p>
+<p>B2: Trộn đều bột gạo, bột nếp, đường cát, mỡ heo, pha thêm chút mật hoa quế vừa nấu rồi rây qua lọc.</p>
+<p>B3: Hấp bánh trong 15 phút rồi rưới mật lên thưởng thức.</p>
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Bánh hoa hồng</div>
+<div class="accordion-content">
+<p>Bánh hoa hồng Vân Nam là đặc sản nổi tiếng của vùng Lệ Giang, tỉnh Vân Nam Trung Quốc, đặc trưng bởi vỏ bánh ngàn lớp giòn rụm và nhân làm từ cánh hoa hồng tươi, đường phèn, mật ong, mang vị ngọt thanh, thơm dịu.</p>
+<img src="https://wondertour.vn/storage/upload/2025/09/1758276351.jpg" class="cake-img">
+<h3>Cách làm:</h3>
+<p>B1: Giã nhuyễn hoa hồng, trộn cùng bột mì, mỡ lợn, mật ong và đường, vò thành viên nhỏ.</p>
+<p>B2: Với khối bột đầu tiên, trộn bột mì, đường, bơ, trứng cùng mỡ lợn, thêm nước rồi nhào dẻo, để nghỉ 30 phút.</p>
+<p>B3: Còn ở khối bột thứ hai, trộn bột mì với mỡ lợn và bơ đun chảy, nhào dẻo rồi để nghỉ 30 phút.</p>
+<p>B4: Lấy hai phần bột đặt lên nhau rồi cán mỏng nhiều lần, gói nhân vào giữa.</p>
+<p>B5: Phết lòng đỏ trứng lên mặt bánh, nướng 15 phút.</p>
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Bánh củ năng</div>
+<div class="accordion-content">
+<p>Bánh củ năng có nguồn gốc từ thời nhà Đường. Nó được hấp với nước đường pha với bột củ năng hoặc bột khoai lang làm nhân, có màu vàng trà, trong mờ, có thể gấp lại mà không bị gãy, mềm, dai và có vị ngọt dịu, tan trong miệng. </p>
+<img src="https://riba.vn/wp-content/uploads/2023/04/eb1b0564be125ffc0c5fca9c1ab7c70c-1.jpeg" class="cake-img">
+<h3>Cách làm:</h3>
+<p>B1: Trộn bột củ năng, đường thốt nốt và nước, nấu lửa nhỏ, khuấy đều tay đến khi bột sệt lại.</p>
+<p>B2: Đổ một lớp một, một lớp củ năng vào khuôn và lặp đi lặp lại.</p>
+<p>B3: Hấp bánh trong 40 - 50 phút.</p>
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Một số loại bánh truyền thống khác</div>
+<div class="accordion-content">
+<img src="https://riba.vn/wp-content/uploads/2023/04/2e847e1171d60e186e467863f945f0af-1.jpg" class="cake-img">
+<div class="caption">Bánh oản đậu hoàng</div>
+<img src="https://riba.vn/wp-content/uploads/2023/04/af86b0fc4df005ce65acd68bd145a056-1.jpeg" class="cake-img">
+<div class="caption">Bánh phu nhân</div>
+<img src="https://riba.vn/wp-content/uploads/2023/04/468207edb668c887d353f9b680e647b6-1.jpeg" class="cake-img">
+<div class="caption">Bánh lừa cuộn</div>
+<img src="https://riba.vn/wp-content/uploads/2023/04/62d596e5a8b0fa14a557bd0d31e5c01f-1.jpeg" class="cake-img">
+<div class="caption">Bánh hạnh nhân</div>
+</div>
+</div>
+
+<!-- 🇯🇵 NHẬT BẢN -->
+<div class="country-title">Nhật Bản</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Bánh Mochi</div>
+<div class="accordion-content">
+<p>Mochi là một loại bánh giầy nhân ngọt được làm từ bột gạo nếp hay gạo nếp giã nhuyễn. Loại bánh này không chỉ xuất hiện trong đời sống thường ngày của người Nhật mà còn mang ý nghĩa thiêng liêng vào những ngày lễ, ngày Tết tại Nhật để cầu may mắn và trường thọ. Nó xuất hiện cách đây từ rất lâu, giữa thế kỉ 18, tại kinh thành Edo.</p>
+<img src="https://i.pinimg.com/1200x/d1/67/8f/d1678f75cb6aaed1dc62e92558a873dd.jpg" class="cake-img">
+<p>Một số loại mochi phổ biến:</p>
+<img src="https://i.pinimg.com/736x/ca/a1/d9/caa1d998e8da186a3d6ae9ed1a79f014.jpg" class="cake-img">
+<div class="caption">Dango (Mochi xiên que)</div>
+<img src="https://phunuvietnam.mediacdn.vn/media/news/52e757313eee219d90756fee82d49c2c/mochi-giot-nuoc-9.jpg" class="cake-img">
+<div class="caption">Warabi mochi (Mochi giọt nước)</div>
+<h3>Cách làm:</h3>
+<p>B1: Hấp hỗn hợp bột nếp, muối, nước trong 10 phút.</p>
+<p>B2:Thêm đường, khuấy đến khi bột dẻo quánh lại.</p>
+<p>B3: Cán mỏng bột bánh, gói nhân mứt đậu đỏ rồi xoay tròn cho bánh nhẵn hơn rồi thưởng thức.</p>
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Bánh Taiyaki</div>
+<div class="accordion-content">
+<p>Taiyaki là loại bánh nướng truyền thống có hình cá tráp xuất xứ từ Nhật Bản, có vỏ làm từ bột mì, nhân là hỗn hợp đậu đỏ xay nhuyễn với đường.</p>
+<p>Ngày nay, bánh cá Taiyaki đã được biến tấu với nhiều loại nhân khác nhau như kem trứng, socola, caramel, phô mai, matcha, ... bên cạnh nhân đậu đỏ truyền thống.</p>
+<img src="https://i.pinimg.com/736x/56/47/f7/5647f73be0759af62339e72c03bfbd91.jpg" class="cake-img">
+<h3>Cách làm:</h3>
+<p>B1: Trộn bột mì, muối nở, bột nở, đường.</p>
+<p>B2: Ở một tô khác, đánh đều lòng đỏ trứng với sữa rồi đổ vào tô bột trộn đều, để lạnh ít nhất 1 tiếng.</p>
+<p>B3: Làm nóng khuôn, đổ bột đầy 60%, thêm nhân đậu đỏ rồi phủ kín, nướng mỗi bên từ 3 - 4 phút cho chín vàng.</p>
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Bánh Karukan</div>
+<div class="accordion-content">
+<p>Đặc sản vùng Kyushu, được làm từ bột gạo karukan, đường, khoai mỡ Nhật Bản nghiền nhuyễn. Karukan thông thường trông giống như một miếng bánh mì trắng dày mà không có lớp vỏ, bánh mềm, nhẹ, dẻo, đàn hồi giống bọt biển. </p>
+<img src="https://i.pinimg.com/736x/87/76/8e/87768e31bd4e327efbdaf82f39f82b9e.jpg" class="cake-img">
+<h3>Cách làm:</h3>
+<p>B1: Trộn đường vào khoai mỡ nghiền rồi đổ bột gạo vào, nhào đến khi dẻo.</p>
+<p>B2: Hấp lửa vừa 20 - 30 phút, bánh chín thì cắt thành lát mỏng.</p>
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Một số loại bánh truyền thống khác</div>
+<div class="accordion-content">
+<img src="https://i.pinimg.com/736x/bb/22/37/bb22377f16c3449359a312979dfa8033.jpg" class="cake-img">
+<div class="caption">Bánh Monaka</div>
+<img src="https://i.pinimg.com/736x/1d/05/a6/1d05a62cc905823435f7afec9e629654.jpg" class="cake-img">
+<div class="caption">Bánh Dorayaki</div>
+<img src="https://cdn.jeepe.jp/uploads/public_image/image/191/normal_a6d601d9-0bd6-4ecc-98ba-8f61068830ac.jpg" class="cake-img">
+<div class="caption">Bánh Yatsuhashi</div>
+<img src="https://i.pinimg.com/1200x/7f/66/6d/7f666d356a0e0c3a58782e23d3440a37.jpg" class="cake-img">
+<div class="caption">Bánh Uiro</div>
+</div>
+</div>
+
+<!-- 🇰🇷 HÀN QUỐC -->
+<div class="country-title">Hàn Quốc</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Bánh trà Dasik</div>
+<div class="accordion-content">
+<p>Đây là loại bánh quy dùng chung với trà được làm từ bột hạt rang khô, dược thảo phương Đông, mật ong, bánh có 5 màu sắc (trắng, vàng, xanh, nâu, đen) đại diện cho ngũ hành, hình thức tinh xảo với hình in hoa lá, chim chóc, chữ Hán tự và màu sắc bắt mắt, có vị ngọt dịu và tan trong miệng.</p>
+<img src="https://i.pinimg.com/1200x/07/69/34/076934a571663aa0aef54b17fdadcc79.jpg" class="cake-img">
+<h3>Cách làm:</h3>
+<p>B1: Trộn đều bột nguyên liệu (bột trà xanh, bột mè đen, bột đậu vàng, ...) với mật ong trong bát nhỏ. Dùng tay hoặc thìa gỗ nhào kỹ cho đến khi bột thành một khối kết dính, mịn, không quá khô cũng không quá ướt (như đất sét).</p>
+<P>B2: Ấn bột vào khuôn đã thoa dầu để tạo hoa văn.</P>
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Jeungpyeon (Bánh gạo rượu)</div>
+<div class="accordion-content">
+<p>Bánh gạo rượu Jeungpyeon được làm từ bột gạo nhào cùng rượu gạo makgeolli. Bên trong bánh là táo tàu, hạt dẻ, hạt thông và nấm đá. Bánh được chế biến dưới dạng hấp, vị chua nhẹ và khá mềm, đặc biệt là hương rượu gạo thơm nồng độc đáo hơn bất cứ loại bánh nào ở Hàn Quốc.</p>
+<img src="https://i.pinimg.com/736x/c3/82/53/c3825387944fe430b63ea3291aaa4a8c.jpg" class="cake-img">
+<h3>Cách làm:</h3>
+<p>B1: Trộn rượu gạo, nước ấm, men, muối và đường vào bột gạo, phủ kín bằng màng bọc thực phẩm.</p>
+<p>B2: Giữ ấm tô bằng một tấm chăn dày, duy trì nhiệt độ trong vòng 40 - 45 độ C trong 2 tiếng để lên men.</p>
+<p>B3: Để bột lên lên men lần thứ nhất. Sau khi bột nở, khuấy đều để đẩy không khí ra ngoài, lên men lần tiếp theo trong 1 tiếng.<p>B4: Bôi dầu ăn vào khuôn, cho bột tầm 2/3 khuôn, đặt táo tàu, nấm và hạt bí ngô lên để trang trí.</p>
+<p>B5: Đổ nước vào nồi hấp, đun nỏng trên lửa lớn, đợi khói bốc lên thì tắt bếp, đặt khuôn bánh vào nồi, để 10 phút cho bột lên men lần thứ 3.</p>
+<p>B6: Khi bột nở một lần nữa, hấp trong 20 phút trên lửa lớn, và thêm 10 phút trên lửa nhỏ.</p>
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Songpyeon (Bánh gạo hình bán nguyệt)</div>
+<div class="accordion-content">
+<p>Songpyeon là loại bánh đặc sản mỗi mùa lễ Chuseok (Tết Trung Thu), được làm từ bột gạo nhào với nước ấm và có nhân đậu xanh, đậu đen, hạt mè, hạt dẻ. Người Hàn Quốc tin rằng "trăng khuyết rồi lại tròn" là biểu tượng của sự may mắn, sinh sôi nảy nở nên bánh mới có hình bán nguyệt đặc trưng.</p>
+<img src="https://i.pinimg.com/1200x/f6/96/99/f6969955e7b5cff89de2fa42945b6f72.jpg" class="cake-img">
+<h3>Cách làm:</h3>
+<p>B1: Nhào bột mì với muối và nước ấm đến khi dẻo, bọc lại bằng màng bọc thực phẩm, ủ trong 4 tiếng.</p>
+<p>B2: Ngâm đậu xanh từ 4 - 6 tiếng cho mềm, nấu nhừ rồi sên với đường ở lửa vừa đến khi đặc sệt.</p>
+<p>B3: Cán mỏng bột bánh, gói nhân đậu vào giữa rồi tạo hình trăng khuyết.</p>
+<P>B4: Cho lá thông vào dưới xửng rồi hấp bánh trong 30 phút.</P>
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Một số loại bánh truyền thống khác</div>
+<div class="accordion-content">
+<img src="https://i.pinimg.com/1200x/b4/1f/26/b41f26b4f7233a709458d0f9eed03772.jpg" class="cake-img">
+<div class="caption">Yakgwa (Bánh mật ong)</div>
+<img src="https://cdn.shopify.com/s/files/1/0617/2497/files/2Maejakgwa_end_L1_large_62243621-737c-4af2-9d73-fe888de957a1_large.jpg?v=1560239697" class="cake-img">
+<div class="caption">Maekjagwa (Bánh hoa mơ)</div>
+<img src="https://toplist.vn/images/800px/baekseolgi-banh-gao-hap-246757.jpg" class="cake-img">
+<div class="caption">Baekseolgi (Bánh gạo hấp)</div>
+<img src="https://i.pinimg.com/736x/63/5c/21/635c216c128d6fadb8bf0fb4f2639aa6.jpg" class="cake-img">
+<div class="caption">Gyeongdan (Bánh gạo viên)</div>
+</div>
+</div>
+
+<div class="footer">❀ Tinh túy ẩm thực Á Châu ❀</div>
+</div>
+
+<script>
+document.querySelectorAll(".accordion-header").forEach(h=>{
+    h.onclick=()=>h.parentElement.classList.toggle("active");});
+</script>
+
+</body>
+</html>
